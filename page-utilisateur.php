@@ -4,12 +4,12 @@
 session_start();
 
 //Connection beteween Form and MySQL
-$host="Local";
+$host="127.0.0.1";
 $username = "root";
 $password = "root23805";
 $dbname = "Projet-jeux";
 
-$connection = new mysqli($host, $username, $password, $dbname);
+$connection = mysqli_connect($host, $username, $password, $dbname);
 
 //Username and password are received from login page 
 $usertrim = trim($_POST["pseudo"]);
@@ -23,11 +23,11 @@ $passtrip = stripcslashes($passtrim);
 $finalpass = htmlspecialchars($passtrip);
 
 //Comparaison between input with database
-$sql = " SELECT * FROM joueur WHERE username ='$finaluser' AND password = '$finalpass' " ;
+$sql = " SELECT * FROM joueur WHERE pseudo ='$finaluser' AND password = '$finalpass' " ;
 //SQL result excutated
 $result = mysqli_query($connection,$sql);
 
-//if nb of rows greater than 0 -> there is username and password
+//if nb of rows greater than 0 -> there is pseudo and password
 //match is found else is not found
 if(mysqli_num_rows($result)> 0)
 {
@@ -39,6 +39,6 @@ else
 { 
     //error is shown in samepage or next page
     $_SESSION["error"] = "You are not valid user";
-    header("Location:not-a-user.htlm");
+    header("Location:not-a-user.html");
 }
 ?>
