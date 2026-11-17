@@ -8,3 +8,7 @@ h1 {
   align-items: center;
   gap: 12px;
 }
+
+h2 {
+  color: red;
+}
