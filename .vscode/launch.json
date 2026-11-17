@@ -1,0 +1,11 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "editor-browser",
+      "request": "launch",
+      "name": "Ouvrir mon projet avec MAMP",
+      "url": "http://localhost:8888/Projet-BDD/menu.html"
+    }
+  ]
+}
