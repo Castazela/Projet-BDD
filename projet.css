@@ -1,0 +1,10 @@
+.logo {
+  height: 64px;
+  width: auto;
+}
+
+h1 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
