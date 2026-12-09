@@ -29,8 +29,6 @@ $result = mysqli_stmt_get_result($requete);
 
 ?>
 
-
-
 <!DOCTYPE html>
 <html lang="fr">
     <head>
@@ -47,6 +45,7 @@ $result = mysqli_stmt_get_result($requete);
 
         <!-- Tab links -->
         <nav class="tab" aria-label="Espace utilisateur">
+            <a class="tablinks" href="catalogue.php">Catalogue de jeux</a>
             <a class="tablinks onglet-jeux active" href="jeux.php">Mes jeux</a>
             <a class="tablinks" href="envie.php"> Ma liste d'envie </a>
             <a class="tablinks" href="statistiques.php">Mes statistiques</a>
@@ -67,8 +66,8 @@ $result = mysqli_stmt_get_result($requete);
             <h3>Mes Stat</h3>
         </div>
 
-
         <div class="panneau panneau-jeux">
+
             <div class="grille">
                 <?php
                 if (mysqli_num_rows($result) > 0) {
