@@ -53,11 +53,11 @@
 }
 
 .tab a.onglet-jeux.active {
-  background-color: #DCFFFB;
+  background-color: #CCF0FF;
 }
 
 .tab a.onglet-catalogue.active {
-  background-color: #FCEAD9;
+  background-color: #FFE0C2;
 }
 
 .tab a.onglet-envie.active{
@@ -83,11 +83,11 @@
 }
 
 .panneau.panneau-jeux {
-    background-color: #DCFFFB;
+    background-color: #CCF0FF;
 }
 
 .panneau.panneau-catalogue {
-    background-color: #FCEAD9;
+    background-color: #FFE0C2;
 }
 
 .panneau.panneau-envie {
