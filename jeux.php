@@ -30,16 +30,44 @@ $result = mysqli_stmt_get_result($requete);
 ?>
 
 
-
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Mes jeux</title>
     <link rel="stylesheet" href="projet.css">
 </head>
 <body>
+    <body>
+        <h1> <img src="logo.png" alt="logo" class="logo"> My DataGame </h1>
+
+        <!-- Tab links -->
+        <nav class="tab" aria-label="Espace utilisateur">
+            <a class="tablinks" href="jeux.php">Mes jeux</a>
+            <a class="tablinks" href="envie.php"> Ma liste d'envie </a>
+            <a class="tablinks" href="statistiques.php">Mes statistiques</a>
+        </nav>
+
+        <!-- Tab Content -->
+        <div id="Jeux" class="tabcontent">
+            <h3>Mes jeux</h3>
+
+        </div>
+
+        <div id="Envie" class="tabcontent">
+            <h3>Mes envies</h3>
+
+        </div>
+
+        <div id="Stat" class="tabcontent">
+            <h3>Mes Stat</h3>
+        </div>
+
+
+        <!--Deconnection-->
+        <form action="menu.html">
+            <input type ="submit" class="rounded-button button-font deco-button" value ="Se déconnecter">
+        </form>
+
     <h1>Mes jeux</h1>
     <?php
      if (mysqli_num_rows($result)>0)
