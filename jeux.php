@@ -14,7 +14,7 @@ $connection = mysqli_connect($host, $username, $password, $dbname);
 //Requete SQL
 $user = $_SESSION["myuser"];
 
-$sql = "SELECT c.titre, jp.etat_jeu, jp.date_achat 
+$sql = "SELECT c.titre, jp.etat_jeu
         FROM jeux_perso AS jp 
         JOIN catalogue_jeux AS c 
             ON jp.id_EAN=c.EAN_jeu
@@ -30,19 +30,24 @@ $result = mysqli_stmt_get_result($requete);
 ?>
 
 
+
 <!DOCTYPE html>
 <html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <link rel="stylesheet" href="projet.css">
-</head>
-<body>
+    <head>
+        <meta charset="UTF-8">
+        <link rel="stylesheet" href="projet.css">
+    </head>
     <body>
         <h1> <img src="logo.png" alt="logo" class="logo"> My DataGame </h1>
 
+        <!--Deconnection-->
+        <form action="menu.html">
+        <input type ="submit" class="rounded-button button-font deco-button" value ="Se déconnecter">
+        </form>
+
         <!-- Tab links -->
         <nav class="tab" aria-label="Espace utilisateur">
-            <a class="tablinks" href="jeux.php">Mes jeux</a>
+            <a class="tablinks onglet-jeux active" href="jeux.php">Mes jeux</a>
             <a class="tablinks" href="envie.php"> Ma liste d'envie </a>
             <a class="tablinks" href="statistiques.php">Mes statistiques</a>
         </nav>
@@ -63,28 +68,23 @@ $result = mysqli_stmt_get_result($requete);
         </div>
 
 
-        <!--Deconnection-->
-        <form action="menu.html">
-            <input type ="submit" class="rounded-button button-font deco-button" value ="Se déconnecter">
-        </form>
-
-    <h1>Mes jeux</h1>
-    <?php
-     if (mysqli_num_rows($result)>0)
-        {
-            //Output data of each row
-            while($row = mysqli_fetch_assoc($result))
-                {
-                    echo $row["titre"] . "<br>".  $row["etat_jeu"] ."<br>". $row["date_achat"];
+        <div class="panneau panneau-jeux">
+            <div class="grille">
+                <?php
+                if (mysqli_num_rows($result) > 0) {
+                    while ($row = mysqli_fetch_assoc($result)) {
+                        echo '<div class="jeu">'
+                        . '<strong>' . htmlspecialchars($row["titre"]) . '</strong>'
+                        . '<div>' . htmlspecialchars($row["etat_jeu"] ?? "") . '</div>'
+                        . '</div>';
+                    }
+                } else {
+                    echo 'Aucun jeu enregistré';
                 }
-        }
-    else
-        {
-            echo "Aucun jeu enregistré";
-        }
-        mysqli_close($connection);
-    ?>
 
-    <a href="page-utilisateur.html">Retour à l’espace utilisateur</a>
-</body>
+                mysqli_close($connection);
+                ?>
+            </div>
+        </div>
+    </body>
 </html>

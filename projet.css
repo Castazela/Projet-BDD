@@ -16,7 +16,7 @@
 
 .deco-button{
   position: relative;
-  top: -115px;
+  top: -50px;
   right: -1250px;
 }
 
@@ -47,28 +47,42 @@
 
 /*Change background color of button on hover*/
 .tab a::hover{
-  background-color: #ddd;
+  background-color: #DDD;
 }
 
-/*Create an active/current tablink class*/
-.tab a.active{
-  background-color: blue;
-}
-
-/*Style the tab content*/
-.tab a::active{
-  background-color: red;
+.tab a.onglet-jeux.active {
+  background-color: #DCFFFB;
 }
 
 /*Style the tab content*/
 .tabcontent{
   display: none;
   padding: 6px 12px;
-  border: 1px solid #ccc;
+  border: 1px solid #CCC;
   border-top: none;
 }
 
 
+/*Affichage des requêtes dans un panneau*/
+.panneau {
+    max-height: 60vh;
+    overflow-y: auto;
+    border: 1px solid #CCC;
+    padding: 16px;
+}
+
+.panneau.panneau-jeux {
+    background-color: #DCFFFB;
+}
+
+
+
+/*Sous forme de grille*/
+.grille {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
 
 
 /*Titles & text style*/
