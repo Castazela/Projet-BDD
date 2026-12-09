@@ -46,7 +46,7 @@ $result = mysqli_stmt_get_result($requete);
             <a class="tablinks" href="catalogue.php">Catalogue de jeux</a>
             <a class="tablinks" href="jeux.php">Mes jeux</a>
             <a class="tablinks onglet-envie active" href="envie.php"> Ma liste d'envie </a>
-            <a class="tablinks" href="statistiques.php">Mes statistiques</a>()
+            <a class="tablinks" href="statistiques.php">Mes statistiques</a>
         </nav>
 
         <!-- Tab Content -->
