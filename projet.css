@@ -14,36 +14,49 @@
     font-family: Times;
 }
 
+.deco-button{
+  position: relative;
+  top: -115px;
+  right: -1250px;
+}
+
 /*Style de tab*/
 .tab{
-  overflow: hidden;
+  display: flex;
+  width: 100%;
   border: 1px solid #ccc;
   background-color: #f1f1f1;
+  flex-wrap: wrap;
+  gap: 4px;
 }
 
 /* Style the buttons that are used to open the tab content */
-.tab button {
+.tab a {
   background-color: inherit;
   float:left;
-  border: none;
   outline: none;
   cursor: pointer;
   padding: 14px 16px;
   transition: 0.3s;
+  text-decoration: none;
+  color: black;
+  font-weight: bold;
+  flex: 1;
+  text-align: center;
 }
 
 /*Change background color of button on hover*/
-.tab button::hover{
+.tab a::hover{
   background-color: #ddd;
 }
 
 /*Create an active/current tablink class*/
-.tab button.active{
+.tab a.active{
   background-color: blue;
 }
 
 /*Style the tab content*/
-.tab button::active{
+.tab a::active{
   background-color: red;
 }
 
