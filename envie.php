@@ -76,7 +76,7 @@ $result = mysqli_stmt_get_result($requete);
                         . '</div>';
                     }
                 } else {
-                    echo '<strong>' ."Aucun jeu enregistré".'</strong>';
+                    echo '<strong>' ."Aucun jeu ajouté à la wishlist...:(".'</strong>';
                 }
 
                 mysqli_close($connection);
