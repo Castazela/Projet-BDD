@@ -60,6 +60,10 @@
   background-color: #FCEAD9;
 }
 
+.tab a.onglet-envie.active{
+  background-color: #FFDCF5
+}
+
 /*Style the tab content*/
 .tabcontent{
   display: none;
@@ -84,6 +88,10 @@
 
 .panneau.panneau-catalogue {
     background-color: #FCEAD9;
+}
+
+.panneau.panneau-envie {
+  background-color:#FFDCF5;
 }
 
 /*Sous forme de grille*/
