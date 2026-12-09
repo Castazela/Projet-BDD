@@ -15,9 +15,9 @@
 }
 
 .deco-button{
-  position: relative;
-  top: -50px;
-  right: -1250px;
+  position: absolute;
+  top: 40px;
+  right: 20px;
 }
 
 /*Style de tab*/
