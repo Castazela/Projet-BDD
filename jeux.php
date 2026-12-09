@@ -25,8 +25,6 @@ $requete = mysqli_prepare($connection, $sql);
 mysqli_stmt_bind_param($requete, "s", $user);
 mysqli_stmt_execute($requete);
 $result = mysqli_stmt_get_result($requete);
-
-
 ?>
 
 <!DOCTYPE html>
@@ -78,7 +76,7 @@ $result = mysqli_stmt_get_result($requete);
                         . '</div>';
                     }
                 } else {
-                    echo 'Aucun jeu enregistré';
+                    echo '<strong>' ."Aucun jeu enregistré".'</strong>';
                 }
 
                 mysqli_close($connection);
