@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html >
     <head>
-        <title>Youhou j'ai réussi</title>
+        <title>Page utilisateur</title>
         <meta charset = 'UTF=8'>
         <link rel="stylesheet" href="projet.css">
     </head>
@@ -10,11 +10,11 @@
         <h1> <img src="logo.png" alt="logo" class="logo"> My DataGame </h1>
 
         <!-- Tab links -->
-        <div class="tab">
-            <button class="tablinks" >Mes jeux</button>
-            <button class="tablinks" > Ma liste d'envie </button>
-            <button class="tablinks" >Mes statistiques</button>
-        </div>
+        <nav class="tab" aria-label="Espace utilisateur">
+            <a class="tablinks" href="jeux.php">Mes jeux</a>
+            <a class="tablinks" href="envie.php"> Ma liste d'envie </a>
+            <a class="tablinks" href="statistiques.php">Mes statistiques</a>
+        </nav>
 
         <!-- Tab Content -->
         <div id="Jeux" class="tabcontent">
@@ -33,6 +33,15 @@
             <h3>Mes Stat</h3>
             <p>À venir</p>
         </div>
+
+
+        <!--Deconnection-->
+        <form action="menu.html">
+            <input type ="submit" class="rounded-button button-font deco-button" value ="Se déconnecter">
+        </form>
+
+
+
     </body>   
 </html>
 
