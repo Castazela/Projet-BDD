@@ -41,6 +41,7 @@ $result = mysqli_stmt_get_result($requete);
         <form action="ajouter-jeu.php" class="ajouter-jeu">
             <h4>Entrez le nom d'un jeu :</h4> <input name="nom_jeu" class="entree-nom-jeu">
             <input type="submit" class="rounded-button button-font" value ="Ajouter à mes jeux">
+            <input type="submit" class="rounded-button button-font" value ="Ajouter à ma wishlist">
         </form>
 
 
@@ -55,7 +56,6 @@ $result = mysqli_stmt_get_result($requete);
         <div class="panneau panneau-catalogue">
             <div class="grille">
                 <?php
-                if (mysqli_num_rows($result) > 0) {
                     while ($row = mysqli_fetch_assoc($result)) {
                         echo '<div class="jeu">'
                         . '<strong>' . htmlspecialchars($row["titre"]) . '</strong>'
@@ -63,9 +63,6 @@ $result = mysqli_stmt_get_result($requete);
                         . '<div>' . htmlspecialchars($row["annee_sorti"] ?? "") . '</div>'
                         . '</div>';
                     }
-                } else {
-                    echo 'Aucun jeu enregistré';
-                }
 
                 mysqli_close($connection);
                 ?>
