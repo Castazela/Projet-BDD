@@ -13,6 +13,10 @@
 
     //Looking if username is already in database
     $entred_user = trim($_POST["pseudo"]);
+    $entred_pswrd = trim($_POST["password"]);
+    $entred_email = trim($_POST["email"]);
+    $entred_nom = trim($_POST["nom"]);
+    $entred_prenom = trim($_POST["prenom"]);
 
 
     $test = " SELECT * FROM joueur WHERE pseudo =?";
@@ -22,10 +26,17 @@
     $result_test = mysqli_stmt_get_result($requete_test);
 
     if ($result_test->num_rows == 0) {
-        /*$sql = "INSERT INTO pseudo
-                VALUES(pseudo = $_POST["pseudo"], password = $_POST["password"]), email = $_POST["email"]),nom = $_POST["nom"]),prenom = $_POST["prenom"])"*/
+        $sql = "INSERT INTO joueur (pseudo, password, email, nom, prenom)
+                VALUES(?, ?, ?, ?, ?);";
+        $requete = mysqli_prepare($connection, $sql);
+        mysqli_stmt_bind_param($requete, "s,s,s,s,s", $entred_user, $entred_pswrd,$entred_email,$entred_nom,$entred_prenom);
+        
+        if(mysqli_stmt_execute($requete)){
+            header("Location:compte-cree.html");
+            exit;
+        }
 
-        header("Location:compte-cree.html");
+        
     }
 
     else {
