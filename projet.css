@@ -123,6 +123,10 @@ h1 {
   gap: 12px;
 }
 
-not_user {
+red {
   color: red;
+}
+
+green {
+  color: green;
 }
