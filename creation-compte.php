@@ -29,7 +29,7 @@
         $sql = "INSERT INTO joueur (pseudo, password, email, nom, prenom)
                 VALUES(?, ?, ?, ?, ?);";
         $requete = mysqli_prepare($connection, $sql);
-        mysqli_stmt_bind_param($requete, "s,s,s,s,s", $entred_user, $entred_pswrd,$entred_email,$entred_nom,$entred_prenom);
+        mysqli_stmt_bind_param($requete, "sssss", $entred_user, $entred_pswrd,$entred_email,$entred_nom,$entred_prenom);
         
         if(mysqli_stmt_execute($requete)){
             header("Location:compte-cree.html");
