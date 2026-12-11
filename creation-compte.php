@@ -1,7 +1,7 @@
 <?php
 
 //Session start always tkame place at beginning
-session_start();
+    session_start();
 
 //Connection beteween Form and MySQL
     $host="127.0.0.1";
@@ -21,23 +21,16 @@ session_start();
     mysqli_stmt_execute($requete_test);
     $result_test = mysqli_stmt_get_result($requete_test);
 
-if ($result_test->num_rows == 0) {
-    /*$sql = "INSERT INTO pseudo
-            VALUES(pseudo = $_POST["pseudo"], password = $_POST["password"]), email = $_POST["email"]),nom = $_POST["nom"]),prenom = $_POST["prenom"])"*/
+    if ($result_test->num_rows == 0) {
+        /*$sql = "INSERT INTO pseudo
+                VALUES(pseudo = $_POST["pseudo"], password = $_POST["password"]), email = $_POST["email"]),nom = $_POST["nom"]),prenom = $_POST["prenom"])"*/
 
-    header("Location:compte-cree.html");
-}
+        header("Location:compte-cree.html");
+    }
 
-else {
-    header("creer-compte-erreur.html");
-}
-
-
-
-
-
-
-
+    else {
+        header("Location:creer-compte-erreur.html");
+    }
 
 ?>
 
