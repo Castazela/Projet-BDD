@@ -38,8 +38,8 @@ $result = mysqli_stmt_get_result($requete);
         </form>
 
         <!--Ajouter un jeu à sa collection ou à la wishlist-->
-        <form action="ajouter-jeu.php" class="ajouter-jeu">
-            <h4>Entrez le nom d'un jeu :</h4> <input name="nom_jeu" class="entree-nom-jeu">
+        <form method="post" action="ajouter-jeu.php" class="ajouter-jeu">
+            <h4>Entrez le nom d'un jeu :</h4> <input name="jeu-entre" class="entree-nom-jeu">
             <input type="submit" class="rounded-button button-font" value ="Ajouter à mes jeux">
             <input type="submit" class="rounded-button button-font" value ="Ajouter à ma wishlist">
         </form>
