@@ -113,7 +113,6 @@
   display: grid;
   grid-template-columns:repeat(2, 1fr);
   gap: 12px;
-
 }
 
 /*Mise en forme de ajouter-jeu*/

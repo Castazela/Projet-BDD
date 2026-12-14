@@ -15,7 +15,7 @@ $connection = mysqli_connect($host, $username, $password, $dbname);
 $user = $_SESSION["myuser"];
 
 //Nombre de jeux
-$sql1 = "SELECT COUNT(*)
+$sql1 = "SELECT COUNT(*) AS nb_jeux
          FROM jeux_perso
          WHERE id_joueur = ?;";
 $requete1 = mysqli_prepare($connection, $sql1);
@@ -24,7 +24,7 @@ mysqli_stmt_execute($requete1);
 $result1 = mysqli_stmt_get_result($requete1);
 
 //Total dépensé
-$sql2 = "SELECT COALESCE(SUM(prix), 0)
+$sql2 = "SELECT SUM(prix) AS total_depense
          FROM catalogue_jeux
          WHERE EAN_jeu IN (
             SELECT id_EAN
@@ -36,7 +36,7 @@ mysqli_stmt_execute($requete2);
 $result2 = mysqli_stmt_get_result($requete2);
 
 //Poids en jeux
-$sql3 = "SELECT COALESCE(SUM(poids), 0)
+$sql3 = "SELECT ROUND(SUM(poids)) AS poids_total
          FROM catalogue_jeux
          WHERE EAN_jeu IN (
             SELECT id_EAN
@@ -48,7 +48,7 @@ mysqli_stmt_execute($requete3);
 $result3 = mysqli_stmt_get_result($requete3);
 
 //Place dans les meubles
-$sql4_1 = "SELECT CEIL(SUM(g.volume) / (0.50 * (SELECT volume FROM gabarit WHERE id_gabarit = 'CASE-KALLAX'))) AS nb_cases_kallax_estimees
+$sql4_1 = "SELECT CEIL(SUM(g.volume) / (0.50 * (SELECT volume FROM gabarit WHERE id_gabarit = 'CASE-KALLAX'))) AS nb_cases_kallax
            FROM jeux_perso AS jp
            JOIN catalogue_jeux AS cj ON cj.EAN_jeu = jp.id_EAN
            LEFT JOIN gabarit AS g ON g.id_gabarit = cj.id_gabarit
@@ -57,6 +57,8 @@ $requete4_1 = mysqli_prepare($connection, $sql4_1);
 mysqli_stmt_bind_param($requete4_1, "s", $user);
 mysqli_stmt_execute($requete4_1);
 $result4_1 = mysqli_stmt_get_result($requete4_1);
+$rowKallax = mysqli_fetch_assoc($result4_1);
+
 
 $sql4_2 = "SELECT CEIL(SUM(g.volume) / (SELECT volume FROM gabarit WHERE id_gabarit = 'BILLY-80')) AS nb_tablettes_billy
            FROM jeux_perso AS jp
@@ -67,6 +69,7 @@ $requete4_2 = mysqli_prepare($connection, $sql4_2);
 mysqli_stmt_bind_param($requete4_2, "s", $user);
 mysqli_stmt_execute($requete4_2);
 $result4_2 = mysqli_stmt_get_result($requete4_2);
+$rowBilly = mysqli_fetch_assoc($result4_2);
 ?>
 
 <!DOCTYPE html>
@@ -108,10 +111,52 @@ $result4_2 = mysqli_stmt_get_result($requete4_2);
 
         <div class="panneau panneau-stats">
             <div class="grille-stats">
-                <div>Nombre de jeux</div>
-                <div>Total dépensé</div>
-                <div>Poids</div>
-                <div>Espance prit dans meubles</div>
+                <!--Affichage du nombre de jeux dans la collection-->
+                <div>
+                    <h3>Nombre de jeux</h3>
+                    <?php
+                    while ($row = mysqli_fetch_assoc($result1)) {
+                        echo '<strong>' .htmlspecialchars($row["nb_jeux"]).'</strong>' 
+                        . "<br> jeux";
+                    }
+                    ?>
+                </div>
+               
+                <!--Affichage du total dépensé pour la collection-->
+                <div>
+                    <h3>Total dépensé</h3>
+                    <?php
+                        while ($row = mysqli_fetch_assoc($result2)) {
+                            echo '<strong>' .htmlspecialchars($row["total_depense"]).'</strong>'
+                            . "<br> euros dépensés";
+                        }
+                    ?>
+                </div>
+
+                <!--Affichage du poids total de la collection-->
+                <div>
+                    <h3>Poids</h3>
+                    <?php
+                        while ($row = mysqli_fetch_assoc($result3)) {
+                            echo '<strong>' .htmlspecialchars($row["poids_total"]).'</strong>'
+                            . "<br> kg";
+                        }
+                    ?>
+                </div>
+
+                <!--Affichage de l'espace necessaire pour ranger la collection-->
+                <div>
+                    <h3>Espace necessaire</h3>
+                    <?php
+                            echo '<strong>' .htmlspecialchars($rowKallax['nb_cases_kallax']).'</strong>'
+                            . " cases Kallax <br>";
+
+                            echo "ou <br>";
+
+                            echo '<strong>' .htmlspecialchars($rowBilly['nb_tablettes_billy']).'</strong>'
+                            . " étagères Billy";
+                    ?>
+                </div>
 
             </div>
         </div>
