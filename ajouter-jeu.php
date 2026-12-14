@@ -77,12 +77,11 @@
 
         if ($result_test2->num_rows == 0) {
             $etat = "Neuf";
-            $id = rand(0,1000000000000000);
 
-            $sql1 = "INSERT INTO jeux_perso (id_exemplaire, id_EAN, id_joueur, etat_jeu, date_achat)
-                    VALUES(?, ?, ?, ?, ?);";
+            $sql1 = "INSERT INTO jeux_perso (id_EAN, id_joueur, etat_jeu, date_achat)
+                    VALUES(?, ?, ?, ?);";
             $requete3 = mysqli_prepare($connection, $sql1);
-            mysqli_stmt_bind_param($requete3, "sssss", $id, $code_ean, $entred_user, $etat ,$date);
+            mysqli_stmt_bind_param($requete3, "ssss", $id, $code_ean, $entred_user, $etat ,$date);
 
             if(mysqli_stmt_execute($requete3)){
                 //Check if it was on wishlist to delete it
