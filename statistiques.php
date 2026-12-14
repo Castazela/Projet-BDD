@@ -48,7 +48,12 @@ mysqli_stmt_execute($requete3);
 $result3 = mysqli_stmt_get_result($requete3);
 
 //Place dans les meubles
-$sql4_1 = "SELECT CEIL(SUM(g.volume) / (0.50 * (SELECT volume FROM gabarit WHERE id_gabarit = 'CASE-KALLAX'))) AS nb_cases_kallax
+$sql4_1 = "SELECT CEIL(SUM(g.volume) / (0.50 * NULLIF((
+               SELECT gm.volume
+               FROM catalogue_meuble AS cm
+               JOIN gabarit AS gm ON gm.id_gabarit = cm.id_gabarit
+               WHERE cm.ref_meuble = '102.758.62'
+           ), 0))) AS nb_cases_kallax
            FROM jeux_perso AS jp
            JOIN catalogue_jeux AS cj ON cj.EAN_jeu = jp.id_EAN
            LEFT JOIN gabarit AS g ON g.id_gabarit = cj.id_gabarit
@@ -60,7 +65,12 @@ $result4_1 = mysqli_stmt_get_result($requete4_1);
 $rowKallax = mysqli_fetch_assoc($result4_1);
 
 
-$sql4_2 = "SELECT CEIL(SUM(g.volume) / (SELECT volume FROM gabarit WHERE id_gabarit = 'BILLY-80')) AS nb_tablettes_billy
+$sql4_2 = "SELECT CEIL(SUM(g.volume) / NULLIF((
+               SELECT gm.volume
+               FROM catalogue_meuble AS cm
+               JOIN gabarit AS gm ON gm.id_gabarit = cm.id_gabarit
+               WHERE cm.ref_meuble = '505.086.52'
+           ), 0)) AS nb_tablettes_billy
            FROM jeux_perso AS jp
            JOIN catalogue_jeux AS cj ON cj.EAN_jeu = jp.id_EAN
            LEFT JOIN gabarit AS g ON g.id_gabarit = cj.id_gabarit
