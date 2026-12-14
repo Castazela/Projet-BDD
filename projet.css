@@ -64,6 +64,10 @@
   background-color: #FFDCF5
 }
 
+.tab a.onglet-stats.active{
+  background-color: #E8C8FF
+}
+
 /*Style the tab content*/
 .tabcontent{
   display: none;
@@ -94,13 +98,23 @@
   background-color:#FFDCF5;
 }
 
+.panneau.panneau-stats{
+  background-color:#E8C8FF;
+}
+
 /*Sous forme de grille*/
-.grille {
+.grille-jeux {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 20px;
 }
 
+.grille-stats{
+  display: grid;
+  grid-template-columns:repeat(2, 1fr);
+  gap: 12px;
+
+}
 
 /*Mise en forme de ajouter-jeu*/
 .ajouter-jeu{
