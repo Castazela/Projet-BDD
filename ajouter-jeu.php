@@ -35,13 +35,13 @@
     //Looking which button has been clicked on
     if ((isset($_POST["envie"])))
     {
-        $test1 = "SELECT c.titre 
-                FROM catalogue_jeux AS c
-                NATURAL JOIN liste_envie
-                WHERE titre =?;";
+    $test1 = "SELECT 1 
+              FROM liste_envie
+              WHERE EAN_jeu = ? 
+                AND id_joueur = ?";
 
         $requete_test1 = mysqli_prepare($connection, $test1);
-        mysqli_stmt_bind_param($requete_test1, "s", $nom_jeu);
+        mysqli_stmt_bind_param($requete_test1, "ss", $code_ean, $entred_user);
         mysqli_stmt_execute($requete_test1);
         $result_test1 = mysqli_stmt_get_result($requete_test1);
 
@@ -81,7 +81,7 @@
             $sql1 = "INSERT INTO jeux_perso (id_EAN, id_joueur, etat_jeu, date_achat)
                     VALUES(?, ?, ?, ?);";
             $requete3 = mysqli_prepare($connection, $sql1);
-            mysqli_stmt_bind_param($requete3, "ssss", $id, $code_ean, $entred_user, $etat ,$date);
+            mysqli_stmt_bind_param($requete3, "ssss", $code_ean, $entred_user, $etat ,$date);
 
             if(mysqli_stmt_execute($requete3)){
                 //Check if it was on wishlist to delete it

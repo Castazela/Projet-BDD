@@ -55,7 +55,7 @@ $result = mysqli_stmt_get_result($requete);
         </nav>
 
         <div class="panneau panneau-catalogue">
-            <div class="grille">
+            <div class="grille-jeux">
                 <?php
                     while ($row = mysqli_fetch_assoc($result)) {
                         echo '<div class="jeu">'
