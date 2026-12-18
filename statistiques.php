@@ -249,7 +249,7 @@ $rowBilly_stat = mysqli_fetch_assoc($result_billy_stat);
                 
                     <!--Affichage du total dépensé pour la collection-->
                     <div>
-                        <h3>Total dépensé</h3>
+                        <h3>Coût total </h3>
                         <?php
                             while ($row = mysqli_fetch_assoc($result2_stat)) {
                                 echo '<strong>' .htmlspecialchars($row["a_acheter"]).'</strong>'
