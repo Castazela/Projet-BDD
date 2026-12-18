@@ -14,7 +14,7 @@ $connection = mysqli_connect($host, $username, $password, $dbname);
 //Requete SQL
 $sql = "SELECT titre, editeur, annee_sortie
         FROM catalogue_jeux
-        ORDER BY editeur;";
+        ORDER BY titre;";
 
 $requete = mysqli_prepare($connection, $sql);
 mysqli_stmt_execute($requete);
