@@ -26,7 +26,7 @@
     $row = mysqli_fetch_assoc($result);
 
     if ($row === null) {
-        echo "Ce jeu est introuvable dans le catalogue.";
+        header("Location:catalogue.php?jeu-entre=introuvable");
         exit;
     }
 
@@ -52,13 +52,13 @@
             mysqli_stmt_bind_param($requete2, "sss", $entred_user, $code_ean, $date);
 
             if(mysqli_stmt_execute($requete2)){
-                header("Location:ajouter-jeu-succes.php");
+                header("Location:catalogue.php?jeu-entre=ajoute");
                 exit;
             }
         }
 
         else {
-            header("Location:ajouter-jeu-erreur.php");
+            header("Location:catalogue.php?jeu-entre=deja-present");
         }
 
     }
@@ -102,12 +102,12 @@
                     mysqli_stmt_bind_param($requete4, "ss", $code_ean, $entred_user);
                     mysqli_stmt_execute($requete4);
                 }
-                header("Location:ajouter-jeu-succes.php");
+                header("Location:catalogue.php?jeu-entre=ajoute");
                 exit;
             }
         }
         else{
-            header("Location:ajouter-jeu-erreur.php");
+            header("Location:catalogue.php?jeu-entre=deja-present");
         }
     }
 

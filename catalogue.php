@@ -33,7 +33,7 @@ if (array_key_exists("recherche", $_GET)){
 }
 else{
 
-//Requete SQL
+
 $sql = "SELECT titre, editeur, annee_sortie
         FROM catalogue_jeux
         ORDER BY titre;";
@@ -60,18 +60,29 @@ $result = mysqli_stmt_get_result($requete);
 
 
         <div class="formulaire-catalogue">
-            <!--Ajouter un jeu à sa collection ou à la wishlist-->
-            <form method="post" action="ajouter-jeu.php" class="ajouter-jeu">
-                <h2 style="margin: 0;">Ajouter un jeu :</h2>
-                <div class="barre-recherche-jeu">
-                    <h4 style="margin: 0">Entrez le nom d'un jeu :</h4> <input name="jeu-entre" class="jeu-entre">
-                    <input type="submit" class="rounded-button button-font" name="mes-jeux" value ="Ajouter à mes jeux">
-                    <input type="submit" class="rounded-button button-font" name="envie" value ="Ajouter à ma wishlist">
-                </div>
+            <form method="post" action="ajouter-jeu.php">
+                <!--Ajouter un jeu à sa collection ou à la wishlist-->
+                    <h2 style="margin: 0;">Ajouter un jeu : 
+                    <?php 
+                    if (array_key_exists("jeu-entre", $_GET)){
+                        if($_GET["jeu-entre"] == "ajoute"){
+                            echo '<green>Le jeu a bien été ajouté à la liste demandée</green>';} 
+                        elseif($_GET["jeu-entre"] == "deja-present"){
+                            echo '<red> Le jeu est déjà dans la liste demandée</red>';}
+                        elseif($_GET["jeu-entre"] == 'introuvable'){
+                            echo '<red> Le jeu n\' est pas dans le catalogue</red>';}
+                    }
+                    ?>    
+                    </h2> 
+                    <div class="barre-recherche-jeu">
+                        <h4 style="margin: 0">Entrez le nom d'un jeu :</h4> <input name="jeu-entre" class="jeu-entre">
+                        <input type="submit" class="rounded-button button-font" name="mes-jeux" value ="Ajouter à mes jeux">
+                        <input type="submit" class="rounded-button button-font" name="envie" value ="Ajouter à ma wishlist">
+                    </div>
             </form>
 
             <!--Rechercher un jeu-->
-            <form method="get" action="catalogue.php" class="ajouter-jeu">
+            <form method="get" action="catalogue.php">
                 <h2 style="margin: 0;">Chercher un jeu :</h2>
                 <div class="barre-recherche-jeu">
                     <h4 style="margin: 0">Entrez le nom d'un jeu :</h4>
@@ -80,6 +91,7 @@ $result = mysqli_stmt_get_result($requete);
                 </div>
             </form>
         </div>
+        
 
 
         <!-- Tab links -->
