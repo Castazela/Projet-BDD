@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html >
+<html>
     <head>
         <title>Créer son compte</title>
         <meta charset = 'UTF-8'>
@@ -11,6 +11,18 @@
 
         <div>
             <h2> Création d'un compte MyDataGame</h2>
+            <?php 
+            if (array_key_exists("compte", $_GET)){
+                if($_GET["compte"]=="cree"){
+                    echo '<h2> <green> Compte créé avec succès </green> </h2>' ;
+                }
+
+                elseif($_GET["compte"]=="erreur"){
+                    echo '<h2> <red> Ce pseudo est déjà prit </red> </h2>' ;
+                }
+            }
+            
+            ?>
             <form method="post" action="creation-compte.php" >
                 Nom : <input type="text" name="nom"> <br><br>
                 Prénom : <input type="text" name="prenom"> <br><br>

@@ -32,7 +32,7 @@
         mysqli_stmt_bind_param($requete, "sssss", $entred_user, $entred_pswrd,$entred_email,$entred_nom,$entred_prenom);
         
         if(mysqli_stmt_execute($requete)){
-            header("Location:compte-cree.html");
+            header("Location:creer-compte.php?compte=cree");
             exit;
         }
 
@@ -40,7 +40,7 @@
     }
 
     else {
-        header("Location:creer-compte-erreur.html");
+        header("Location:creer-compte.php?compte=erreur");
     }
 
 ?>
