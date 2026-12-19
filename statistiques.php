@@ -15,70 +15,70 @@ $connection = mysqli_connect($host, $username, $password, $dbname);
 $user = $_SESSION["myuser"];
 
 //Nombre de jeux
-$sql1_collec = "SELECT COUNT(*) AS nb_jeux
+$nb_jeu_collec = "SELECT COUNT(*) AS nb_jeux
          FROM liste_envie
          WHERE id_joueur = ?;";
-$requete1_collec = mysqli_prepare($connection, $sql1_collec);
-mysqli_stmt_bind_param($requete1_collec, "s", $user);
-mysqli_stmt_execute($requete1_collec);
-$result1_collec = mysqli_stmt_get_result($requete1_collec);
+$requete_nb_jeu_collec = mysqli_prepare($connection, $nb_jeu_collec);
+mysqli_stmt_bind_param($requete_nb_jeu_collec, "s", $user);
+mysqli_stmt_execute($requete_nb_jeu_collec);
+$result_nb_jeu_collec = mysqli_stmt_get_result($requete_nb_jeu_collec);
 
-$sql1_stat = "SELECT COUNT(*) AS nb_jeux
+$nb_jeu_envie = "SELECT COUNT(*) AS nb_jeux
          FROM jeux_perso
          WHERE id_joueur = ?;";
-$requete1_stat = mysqli_prepare($connection, $sql1_stat);
-mysqli_stmt_bind_param($requete1_stat, "s", $user);
-mysqli_stmt_execute($requete1_stat);
-$result1_stat = mysqli_stmt_get_result($requete1_stat);
+$requete_nb_jeu_envie = mysqli_prepare($connection, $nb_jeu_envie);
+mysqli_stmt_bind_param($requete_nb_jeu_envie, "s", $user);
+mysqli_stmt_execute($requete_nb_jeu_envie);
+$result_nb_jeu_envie = mysqli_stmt_get_result($requete_nb_jeu_envie);
 
 //Total dépensé
-$sql2_collec = "SELECT SUM(prix) AS total_depense
+$argent_collec = "SELECT SUM(prix) AS total_depense
          FROM catalogue_jeux
          WHERE EAN_jeu IN (
             SELECT id_EAN
             FROM jeux_perso
             WHERE id_joueur = ?)";
-$requete2_collec = mysqli_prepare($connection, $sql2_collec);
-mysqli_stmt_bind_param($requete2_collec, "s", $user);
-mysqli_stmt_execute($requete2_collec);
-$result2_collec = mysqli_stmt_get_result($requete2_collec);
+$requete_argent_collec = mysqli_prepare($connection, $argent_collec);
+mysqli_stmt_bind_param($requete_argent_collec, "s", $user);
+mysqli_stmt_execute($requete_argent_collec);
+$result_argent_collec = mysqli_stmt_get_result($requete_argent_collec);
 
-$sql2_stat = "SELECT SUM(prix) AS a_acheter
+$argent_envie = "SELECT SUM(prix) AS a_acheter
          FROM catalogue_jeux
          WHERE EAN_jeu IN (
             SELECT EAN_jeu
             FROM liste_envie
             WHERE id_joueur = ?)";
-$requete2_stat = mysqli_prepare($connection, $sql2_stat);
-mysqli_stmt_bind_param($requete2_stat, "s", $user);
-mysqli_stmt_execute($requete2_stat);
-$result2_stat = mysqli_stmt_get_result($requete2_stat);
+$requete_argent_envie = mysqli_prepare($connection, $argent_envie);
+mysqli_stmt_bind_param($requete_argent_envie, "s", $user);
+mysqli_stmt_execute($requete_argent_envie);
+$result_argent_envie = mysqli_stmt_get_result($requete_argent_envie);
 
 //Poids en jeux
-$sql3_collec = "SELECT ROUND(SUM(poids)) AS poids_total
+$poid_collec = "SELECT ROUND(SUM(poids)) AS poids_total
          FROM catalogue_jeux
          WHERE EAN_jeu IN (
             SELECT id_EAN
             FROM jeux_perso
             WHERE id_joueur = ?)";
-$requete3_collec = mysqli_prepare($connection, $sql3_collec);
-mysqli_stmt_bind_param($requete3_collec, "s", $user);
-mysqli_stmt_execute($requete3_collec);
-$result3_collec = mysqli_stmt_get_result($requete3_collec);
+$requete_poid_collec = mysqli_prepare($connection, $poid_collec);
+mysqli_stmt_bind_param($requete_poid_collec, "s", $user);
+mysqli_stmt_execute($requete_poid_collec);
+$result_poid_collec = mysqli_stmt_get_result($requete_poid_collec);
 
-$sql3_stat = "SELECT ROUND(SUM(poids)) AS poids_total
+$poid_envie = "SELECT ROUND(SUM(poids)) AS poids_total
          FROM catalogue_jeux
          WHERE EAN_jeu IN (
             SELECT EAN_jeu
             FROM liste_envie
             WHERE id_joueur = ?)";
-$requete3_stat = mysqli_prepare($connection, $sql3_stat);
-mysqli_stmt_bind_param($requete3_stat, "s", $user);
-mysqli_stmt_execute($requete3_stat);
-$result3_stat = mysqli_stmt_get_result($requete3_stat);
+$requete_poid_envie = mysqli_prepare($connection, $poid_envie);
+mysqli_stmt_bind_param($requete_poid_envie, "s", $user);
+mysqli_stmt_execute($requete_poid_envie);
+$result_poid_envie = mysqli_stmt_get_result($requete_poid_envie);
 
 //Place dans les meubles
-$sql_kalax_collec = "SELECT CEIL(SUM(g.volume) / (0.50 * NULLIF((
+$kalax_collec = "SELECT CEIL(SUM(g.volume) / (0.50 * NULLIF((
                SELECT gm.volume
                FROM catalogue_meuble AS cm
                JOIN gabarit AS gm ON gm.id_gabarit = cm.id_gabarit
@@ -88,13 +88,13 @@ $sql_kalax_collec = "SELECT CEIL(SUM(g.volume) / (0.50 * NULLIF((
            JOIN catalogue_jeux AS cj ON cj.EAN_jeu = jp.id_EAN
            LEFT JOIN gabarit AS g ON g.id_gabarit = cj.id_gabarit
            WHERE jp.id_joueur = ?;";
-$requete_kalax_collec = mysqli_prepare($connection, $sql_kalax_collec);
+$requete_kalax_collec = mysqli_prepare($connection, $kalax_collec);
 mysqli_stmt_bind_param($requete_kalax_collec, "s", $user);
 mysqli_stmt_execute($requete_kalax_collec);
 $result_kalax_collec = mysqli_stmt_get_result($requete_kalax_collec);
 $rowKallax_collec = mysqli_fetch_assoc($result_kalax_collec);
 
-$sql_kalax_stat = "SELECT CEIL(SUM(g.volume) / (0.50 * NULLIF((
+$kalax_envie = "SELECT CEIL(SUM(g.volume) / (0.50 * NULLIF((
                SELECT gm.volume
                FROM catalogue_meuble AS cm
                JOIN gabarit AS gm ON gm.id_gabarit = cm.id_gabarit
@@ -104,14 +104,14 @@ $sql_kalax_stat = "SELECT CEIL(SUM(g.volume) / (0.50 * NULLIF((
            JOIN catalogue_jeux AS cj ON cj.EAN_jeu = le.EAN_jeu
            LEFT JOIN gabarit AS g ON g.id_gabarit = cj.id_gabarit
            WHERE le.id_joueur = ?;";
-$requete_kalax_stat = mysqli_prepare($connection, $sql_kalax_stat);
-mysqli_stmt_bind_param($requete_kalax_stat, "s", $user);
-mysqli_stmt_execute($requete_kalax_stat);
-$result_kalax_stat = mysqli_stmt_get_result($requete_kalax_stat);
-$rowKallax_stat = mysqli_fetch_assoc($result_kalax_stat);
+$requete_kalax_envie = mysqli_prepare($connection, $kalax_envie);
+mysqli_stmt_bind_param($requete_kalax_envie, "s", $user);
+mysqli_stmt_execute($requete_kalax_envie);
+$result_kalax_envie = mysqli_stmt_get_result($requete_kalax_envie);
+$rowKallax_envie = mysqli_fetch_assoc($result_kalax_envie);
 
 
-$sql_billy_collec = "SELECT CEIL(SUM(g.volume) / NULLIF((
+$billy_collec = "SELECT CEIL(SUM(g.volume) / NULLIF((
                SELECT gm.volume
                FROM catalogue_meuble AS cm
                JOIN gabarit AS gm ON gm.id_gabarit = cm.id_gabarit
@@ -121,13 +121,13 @@ $sql_billy_collec = "SELECT CEIL(SUM(g.volume) / NULLIF((
            JOIN catalogue_jeux AS cj ON cj.EAN_jeu = jp.id_EAN
            LEFT JOIN gabarit AS g ON g.id_gabarit = cj.id_gabarit
            WHERE jp.id_joueur = ?;";
-$requete_billy_collec = mysqli_prepare($connection, $sql_billy_collec);
+$requete_billy_collec = mysqli_prepare($connection, $billy_collec);
 mysqli_stmt_bind_param($requete_billy_collec, "s", $user);
 mysqli_stmt_execute($requete_billy_collec);
 $result_billy_collec = mysqli_stmt_get_result($requete_billy_collec);
 $rowBilly_collec = mysqli_fetch_assoc($result_billy_collec);
 
-$sql_billy_stat = "SELECT CEIL(SUM(g.volume) / NULLIF((
+$billy_envie = "SELECT CEIL(SUM(g.volume) / NULLIF((
                SELECT gm.volume
                FROM catalogue_meuble AS cm
                JOIN gabarit AS gm ON gm.id_gabarit = cm.id_gabarit
@@ -137,12 +137,55 @@ $sql_billy_stat = "SELECT CEIL(SUM(g.volume) / NULLIF((
            JOIN catalogue_jeux AS cj ON cj.EAN_jeu = le.EAN_jeu
            LEFT JOIN gabarit AS g ON g.id_gabarit = cj.id_gabarit
            WHERE le.id_joueur = ?;";
-$requete_billy_stat = mysqli_prepare($connection, $sql_billy_stat);
-mysqli_stmt_bind_param($requete_billy_stat, "s", $user);
-mysqli_stmt_execute($requete_billy_stat);
-$result_billy_stat = mysqli_stmt_get_result($requete_billy_stat);
-$rowBilly_stat = mysqli_fetch_assoc($result_billy_stat);
+$requete_billy_envie = mysqli_prepare($connection, $billy_envie);
+mysqli_stmt_bind_param($requete_billy_envie, "s", $user);
+mysqli_stmt_execute($requete_billy_envie);
+$result_billy_envie = mysqli_stmt_get_result($requete_billy_envie);
+$rowBilly_envie = mysqli_fetch_assoc($result_billy_envie);
+
+//Hauteur
+$hauteur_collec = "SELECT ROUND((SUM(g.hauteur)/100),2) AS hauteur_totale
+                   FROM jeux_perso AS jp
+                   JOIN catalogue_jeux AS c ON jp.id_EAN = c.EAN_jeu
+                   JOIN gabarit AS g ON c.id_gabarit = g.id_gabarit
+                   WHERE jp.id_joueur = ?;";
+$requete_hauteur_collec = mysqli_prepare($connection, $hauteur_collec);
+mysqli_stmt_bind_param($requete_hauteur_collec, "s", $user);
+mysqli_stmt_execute($requete_hauteur_collec);
+$result_hauteur_collec = mysqli_stmt_get_result($requete_hauteur_collec);
+
+$hauteur_envie = "SELECT ROUND((SUM(g.hauteur)/100),2) AS hauteur_totale
+                   FROM liste_envie AS le
+                   NATURAL JOIN catalogue_jeux AS c
+                   JOIN gabarit AS g ON c.id_gabarit = g.id_gabarit
+                   WHERE le.id_joueur = ?;";
+$requete_hauteur_envie = mysqli_prepare($connection, $hauteur_envie);
+mysqli_stmt_bind_param($requete_hauteur_envie, "s", $user);
+mysqli_stmt_execute($requete_hauteur_envie);
+$result_hauteur_envie = mysqli_stmt_get_result($requete_hauteur_envie);
+
+//Longeur
+$longueur_collec = "SELECT ROUND((SUM(g.longueur)/100),2) AS longueur_totale
+                   FROM jeux_perso AS jp
+                   JOIN catalogue_jeux AS c ON jp.id_EAN = c.EAN_jeu
+                   JOIN gabarit AS g ON c.id_gabarit = g.id_gabarit
+                   WHERE jp.id_joueur = ?;";
+$requete_longueur_collec = mysqli_prepare($connection, $longueur_collec);
+mysqli_stmt_bind_param($requete_longueur_collec, "s", $user);
+mysqli_stmt_execute($requete_longueur_collec);
+$result_longueur_collec = mysqli_stmt_get_result($requete_longueur_collec);
+
+$longueur_envie = "SELECT ROUND((SUM(g.longueur)/100),2) AS longueur_totale
+                   FROM liste_envie AS le
+                   NATURAL JOIN catalogue_jeux AS c
+                   JOIN gabarit AS g ON c.id_gabarit = g.id_gabarit
+                   WHERE le.id_joueur = ?;";
+$requete_longueur_envie = mysqli_prepare($connection, $longueur_envie);
+mysqli_stmt_bind_param($requete_longueur_envie, "s", $user);
+mysqli_stmt_execute($requete_longueur_envie);
+$result_longueur_envie = mysqli_stmt_get_result($requete_longueur_envie);
 ?>
+
 
 <!DOCTYPE html>
 <html lang="fr">
@@ -189,9 +232,9 @@ $rowBilly_stat = mysqli_fetch_assoc($result_billy_stat);
                     <div> 
                         <h3>Nombre de jeux</h3>
                         <?php
-                        while ($row = mysqli_fetch_assoc($result1_collec)) {
+                        while ($row = mysqli_fetch_assoc($result_nb_jeu_collec)) {
                             echo '<strong>' .htmlspecialchars($row["nb_jeux"]).'</strong>' 
-                            . "<br> jeux";
+                            . "  jeux";
                         }
                         ?>
                     </div>
@@ -200,9 +243,9 @@ $rowBilly_stat = mysqli_fetch_assoc($result_billy_stat);
                     <div>
                         <h3>Total dépensé</h3>
                         <?php
-                            while ($row = mysqli_fetch_assoc($result2_collec)) {
+                            while ($row = mysqli_fetch_assoc($result_argent_collec)) {
                                 echo '<strong>' .htmlspecialchars($row["total_depense"]).'</strong>'
-                                . "<br> euros dépensés";
+                                . "  euros dépensés";
                             }
                         ?>
                     </div>
@@ -211,9 +254,9 @@ $rowBilly_stat = mysqli_fetch_assoc($result_billy_stat);
                     <div>
                         <h3>Poids</h3>
                         <?php
-                            while ($row = mysqli_fetch_assoc($result3_collec)) {
+                            while ($row = mysqli_fetch_assoc($result_poid_collec)) {
                                 echo '<strong>' .htmlspecialchars($row["poids_total"]).'</strong>'
-                                . "<br> kg";
+                                . "  kg";
                             }
                         ?>
                     </div>
@@ -223,12 +266,35 @@ $rowBilly_stat = mysqli_fetch_assoc($result_billy_stat);
                         <h3>Espace necessaire</h3>
                         <?php
                                 echo '<strong>' .htmlspecialchars($rowKallax_collec['nb_cases_kallax']).'</strong>'
-                                . " cases Kallax <br>";
+                                . " cases Kallax  ";
 
-                                echo "ou <br>";
+                                echo "ou  ";
 
                                 echo '<strong>' .htmlspecialchars($rowBilly_collec['nb_tablettes_billy']).'</strong>'
                                 . " étagères Billy";
+                        ?>
+                    </div>
+
+                    <!--Affichage de la hauteur de jeux-->
+                    <div>
+                        <h3>Hauteur</h3>
+                        <?php
+                            while ($row = mysqli_fetch_assoc($result_hauteur_collec)) {
+                                echo '<strong>' .htmlspecialchars($row["hauteur_totale"]).'</strong>'
+                                . " m";
+                            }
+                        ?>
+                    </div>
+
+
+                    <!--Affichage de la longueur de jeux-->
+                    <div>
+                        <h3>Longueur</h3>
+                        <?php
+                            while ($row = mysqli_fetch_assoc($result_longueur_collec)) {
+                                echo '<strong>' .htmlspecialchars($row["longueur_totale"]).'</strong>'
+                                . " m";
+                            }
                         ?>
                     </div>
                 </div>
@@ -240,9 +306,9 @@ $rowBilly_stat = mysqli_fetch_assoc($result_billy_stat);
                     <div> 
                         <h3>Nombre de jeux</h3>
                         <?php
-                        while ($row = mysqli_fetch_assoc($result1_stat)) {
+                        while ($row = mysqli_fetch_assoc($result_nb_jeu_envie)) {
                             echo '<strong>' .htmlspecialchars($row["nb_jeux"]).'</strong>' 
-                            . "<br> jeux";
+                            . "  jeux";
                         }
                         ?>
                     </div>
@@ -251,9 +317,9 @@ $rowBilly_stat = mysqli_fetch_assoc($result_billy_stat);
                     <div>
                         <h3>Coût total </h3>
                         <?php
-                            while ($row = mysqli_fetch_assoc($result2_stat)) {
+                            while ($row = mysqli_fetch_assoc($result_argent_envie)) {
                                 echo '<strong>' .htmlspecialchars($row["a_acheter"]).'</strong>'
-                                . "<br> euros de jeux à acheter";
+                                . "  euros de jeux à acheter";
                             }
                         ?>
                     </div>
@@ -262,9 +328,9 @@ $rowBilly_stat = mysqli_fetch_assoc($result_billy_stat);
                     <div>
                         <h3>Poids</h3>
                         <?php
-                            while ($row = mysqli_fetch_assoc($result3_stat)) {
+                            while ($row = mysqli_fetch_assoc($result_poid_envie)) {
                                 echo '<strong>' .htmlspecialchars($row["poids_total"]).'</strong>'
-                                . "<br> kg";
+                                . "  kg";
                             }
                         ?>
                     </div>
@@ -273,13 +339,35 @@ $rowBilly_stat = mysqli_fetch_assoc($result_billy_stat);
                     <div>
                         <h3>Espace necessaire</h3>
                         <?php
-                                echo '<strong>' .htmlspecialchars($rowKallax_stat['nb_cases_kallax']).'</strong>'
-                                . " cases Kallax <br>";
+                                echo '<strong>' .htmlspecialchars($rowKallax_envie['nb_cases_kallax']).'</strong>'
+                                . " cases Kallax  ";
 
-                                echo "ou <br>";
+                                echo "ou  ";
 
-                                echo '<strong>' .htmlspecialchars($rowBilly_stat['nb_tablettes_billy']).'</strong>'
+                                echo '<strong>' .htmlspecialchars($rowBilly_envie['nb_tablettes_billy']).'</strong>'
                                 . " étagères Billy";
+                        ?>
+                    </div>
+                    <!--Affichage de la hauteur de jeux-->
+                    <div>
+                        <h3>Hauteur</h3>
+                        <?php
+                            while ($row = mysqli_fetch_assoc($result_hauteur_envie)) {
+                                echo '<strong>' .htmlspecialchars($row["hauteur_totale"]).'</strong>'
+                                . " m";
+                            }
+                        ?>
+                    </div>
+
+
+                    <!--Affichage de la longueur de jeux-->
+                    <div>
+                        <h3>Longueur</h3>
+                        <?php
+                            while ($row = mysqli_fetch_assoc($result_longueur_envie)) {
+                                echo '<strong>' .htmlspecialchars($row["longueur_totale"]).'</strong>'
+                                . " m";
+                            }
                         ?>
                     </div>
                 </div>

@@ -109,7 +109,7 @@
     gap: 20px;
 }
 
-.grille-stats{
+.grille-stat{
   display: grid;
   grid-template-columns:repeat(2, 1fr);
   gap: 12px;
