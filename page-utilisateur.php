@@ -33,7 +33,7 @@ if(mysqli_num_rows($result)> 0)
 {
     //username  is stored to session and fowared to nest page
     $_SESSION["myuser"] = $finaluser;
-    header("Location:page-utilisateur.html");
+    header("Location:catalogue.php");
 }
 else
 { 
