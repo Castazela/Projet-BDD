@@ -103,13 +103,13 @@
 }
 
 /*Sous forme de grille*/
-.grille-jeux {
+.grille-jeux{
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 20px;
 }
 
-.grille-stat{
+.grille-stats{
   display: grid;
   grid-template-columns:repeat(2, 1fr);
   gap: 12px;
