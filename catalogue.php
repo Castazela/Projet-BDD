@@ -19,8 +19,6 @@ $sql = "SELECT titre, editeur, annee_sortie
 $requete = mysqli_prepare($connection, $sql);
 mysqli_stmt_execute($requete);
 $result = mysqli_stmt_get_result($requete);
-
-
 ?>
 
 <!DOCTYPE html>
@@ -50,11 +48,12 @@ $result = mysqli_stmt_get_result($requete);
             </form>
 
             <!--Rechercher un jeu-->
-            <form method="post" action="rechercher-jeu.php" class="ajouter-jeu">
+            <form method="get" action="rechercher-jeu.php" class="ajouter-jeu">
                 <h2 style="margin: 0;">Chercher un jeu :</h2>
                 <div class="barre-recherche-jeu">
-                    <h4 style="margin: 0">Entrez le nom d'un jeu :</h4> <input name="jeu-entre" class="jeu-entre">
-                    <input type="submit" class="rounded-button button-font" name="envie" value ="Rechercher">
+                    <h4 style="margin: 0">Entrez le nom d'un jeu :</h4>
+                     <input name="recherche" class="recherche">
+                    <input type="submit" class="rounded-button button-font" value ="Rechercher">
                 </div>
             </form>
         </div>
