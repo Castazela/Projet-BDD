@@ -37,12 +37,27 @@ $result = mysqli_stmt_get_result($requete);
             <input type ="submit" class="rounded-button button-font deco-button" value ="Se déconnecter">
         </form>
 
-        <!--Ajouter un jeu à sa collection ou à la wishlist-->
-        <form method="post" action="ajouter-jeu.php" class="ajouter-jeu">
-            <h4>Entrez le nom d'un jeu :</h4> <input name="jeu-entre" class="jeu-entre">
-            <input type="submit" class="rounded-button button-font" name="mes-jeux" value ="Ajouter à mes jeux">
-            <input type="submit" class="rounded-button button-font" name="envie" value ="Ajouter à ma wishlist">
-        </form>
+
+        <div class="formulaire-catalogue">
+            <!--Ajouter un jeu à sa collection ou à la wishlist-->
+            <form method="post" action="ajouter-jeu.php" class="ajouter-jeu">
+                <h2 style="margin: 0;">Ajouter un jeu :</h2>
+                <div class="barre-recherche-jeu">
+                    <h4 style="margin: 0">Entrez le nom d'un jeu :</h4> <input name="jeu-entre" class="jeu-entre">
+                    <input type="submit" class="rounded-button button-font" name="mes-jeux" value ="Ajouter à mes jeux">
+                    <input type="submit" class="rounded-button button-font" name="envie" value ="Ajouter à ma wishlist">
+                </div>
+            </form>
+
+            <!--Rechercher un jeu-->
+            <form method="post" action="rechercher-jeu.php" class="ajouter-jeu">
+                <h2 style="margin: 0;">Chercher un jeu :</h2>
+                <div class="barre-recherche-jeu">
+                    <h4 style="margin: 0">Entrez le nom d'un jeu :</h4> <input name="jeu-entre" class="jeu-entre">
+                    <input type="submit" class="rounded-button button-font" name="envie" value ="Rechercher">
+                </div>
+            </form>
+        </div>
 
 
         <!-- Tab links -->
