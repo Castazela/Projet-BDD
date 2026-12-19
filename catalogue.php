@@ -11,9 +11,6 @@ $dbname = "Projet-jeux";
 
 $connection = mysqli_connect($host, $username, $password, $dbname);
 
-
-
-
 if (array_key_exists("recherche", $_GET)){
 
     //Recherche
