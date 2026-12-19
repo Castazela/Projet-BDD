@@ -11,6 +11,28 @@ $dbname = "Projet-jeux";
 
 $connection = mysqli_connect($host, $username, $password, $dbname);
 
+
+
+
+if (array_key_exists("recherche", $_GET)){
+
+    //Recherche
+    $recherche = $_GET["recherche"];
+    $recherche = "%" . $recherche . "%";
+
+    $sql = "SELECT titre, editeur, annee_sortie
+        FROM catalogue_jeux
+        WHERE titre LIKE ? 
+        ORDER BY titre;";
+
+    $recherche = trim($recherche);
+    $requete = mysqli_prepare($connection, $sql);
+    mysqli_stmt_bind_param($requete, "s", $recherche);
+    mysqli_stmt_execute($requete);
+    $result = mysqli_stmt_get_result($requete);
+}
+else{
+
 //Requete SQL
 $sql = "SELECT titre, editeur, annee_sortie
         FROM catalogue_jeux
@@ -19,6 +41,7 @@ $sql = "SELECT titre, editeur, annee_sortie
 $requete = mysqli_prepare($connection, $sql);
 mysqli_stmt_execute($requete);
 $result = mysqli_stmt_get_result($requete);
+}
 ?>
 
 <!DOCTYPE html>
@@ -48,7 +71,7 @@ $result = mysqli_stmt_get_result($requete);
             </form>
 
             <!--Rechercher un jeu-->
-            <form method="get" action="rechercher-jeu.php" class="ajouter-jeu">
+            <form method="get" action="catalogue.php" class="ajouter-jeu">
                 <h2 style="margin: 0;">Chercher un jeu :</h2>
                 <div class="barre-recherche-jeu">
                     <h4 style="margin: 0">Entrez le nom d'un jeu :</h4>
